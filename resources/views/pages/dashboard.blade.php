@@ -32,6 +32,12 @@
                 </section>
 
                 <section class="mt-7">
+                    @if (auth()->user()->role === 'ADMIN')
+                        <a href="{{ route('admin.dashboard') }}" class="mb-5 flex items-center justify-between rounded-2xl bg-ink p-5 text-white transition hover:bg-slate-700">
+                            <span><span class="block font-bold">Khu vực quản trị</span><span class="mt-1 block text-sm text-white/75">Quản lý nội dung, người dùng và hoạt động học tập</span></span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    @endif
                     <h2 class="text-lg font-bold">Bắt đầu học</h2>
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <a href="{{ route('vocabulary.user') }}" class="card flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-md">

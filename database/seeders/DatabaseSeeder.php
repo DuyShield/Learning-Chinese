@@ -16,8 +16,10 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             LessonSeeder::class,
+            VocabularyPartOfSpeechSeeder::class,
             VocabularySeeder::class,
             ExerciseSeeder::class,
+            LessonExerciseSeeder::class,
         ]);
 
         // Bỏ qua nếu chưa chạy migration của 2 bảng ngữ pháp

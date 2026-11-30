@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './global-search.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -6,4 +7,69 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-zh: 'Noto Sans SC', sans-serif;
+    --color-primary: #5b8def;
+    --color-primary-dark: #3f6fd8;
+    --color-primary-light: #eaf1ff;
+    --color-ink: #1e2433;
+    --color-muted: #6b7489;
+    --color-line: #e3e8f2;
+}
+
+.vocabulary-detail-dialog::backdrop {
+    background: rgb(15 23 42 / 55%);
+    backdrop-filter: blur(2px);
+}
+
+@layer components {
+    .site-navbar {
+        box-shadow: 0 8px 24px rgb(34 67 120 / 6%);
+    }
+
+    .site-navbar-inner {
+        min-height: 4.25rem;
+    }
+
+    .site-nav-link {
+        transition: color 150ms, background-color 150ms, box-shadow 150ms;
+    }
+
+    .site-nav-link[aria-current="page"] {
+        box-shadow: inset 0 0 0 1px rgb(91 141 239 / 14%);
+    }
+
+    .site-nav-account a,
+    .site-nav-account button {
+        transition: color 150ms, background-color 150ms, border-color 150ms, box-shadow 150ms;
+    }
+
+    .site-nav-search input:focus-visible,
+    .site-nav-search button:focus-visible {
+        outline: 3px solid rgb(91 141 239 / 22%);
+        outline-offset: 2px;
+    }
+
+    .mobile-nav-panel {
+        height: calc(100vh - 60px);
+        max-height: calc(100vh - 60px);
+    }
+
+    @media (max-width: 1023px) {
+        .mobile-account-actions {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            margin: -1rem 0 0.5rem;
+            padding: 1rem 0 0.75rem;
+            background: #fff;
+        }
+    }
+
+    @media (min-width: 640px) and (max-width: 1023px) {
+        .mobile-nav-panel {
+            height: calc(100vh - 72px);
+            max-height: calc(100vh - 72px);
+        }
+
+    }
 }

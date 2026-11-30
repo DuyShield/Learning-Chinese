@@ -6,7 +6,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Ngữ pháp của Bài 1, dùng đúng các từ trong VocabularySeeder.
+ * Ngữ pháp mẫu gắn với từng bài học HSK1.
  * Cần đã chạy migration của grammar_points và grammar_examples.
  */
 class GrammarSeeder extends Seeder
@@ -14,6 +14,9 @@ class GrammarSeeder extends Seeder
     public function run(): void
     {
         $lessonId = DB::table('lessons')->where('title', LessonSeeder::LESSON_1)->value('id');
+        if ($lessonId === null) {
+            throw new \RuntimeException('Grammar seeding is missing the first lesson.');
+        }
         $now = now();
 
         // [tiêu đề, cấu trúc, giải thích, lưu ý, ví dụ [hanzi, pinyin, nghĩa]]
@@ -44,6 +47,58 @@ class GrammarSeeder extends Seeder
                 ]],
         ];
 
+        $this->seedPoints((int) $lessonId, $points, $now);
+
+        $additionalPoints = [
+            'Bài 2: Gia đình' => [
+                ['Nói sở hữu với 有', 'Chủ ngữ + 有 + danh từ',
+                    'Dùng 有 để nói một người hoặc gia đình có ai, có thứ gì.',
+                    'Dạng phủ định thường dùng 没有.',
+                    [
+                        ['我有一个弟弟。', 'Wǒ yǒu yí ge dìdi.', 'Tôi có một em trai.'],
+                        ['我家有四个人。', 'Wǒ jiā yǒu sì ge rén.', 'Gia đình tôi có bốn người.'],
+                    ]],
+            ],
+            'Bài 3: Số đếm và thời gian' => [
+                ['Nói giờ với 点', 'Số + 点 (+ số + 分)',
+                    'Dùng 点 sau số để nói giờ; thêm 分 để nói số phút.',
+                    'Khi nói hai giờ, dùng 两点.',
+                    [
+                        ['现在八点。', 'Xiànzài bā diǎn.', 'Bây giờ là tám giờ.'],
+                        ['我七点起床。', 'Wǒ qī diǎn qǐchuáng.', 'Tôi thức dậy lúc bảy giờ.'],
+                    ]],
+            ],
+            'Bài 4: Món ăn và gọi món' => [
+                ['Gọi món với 要', 'Chủ ngữ + 要 + số lượng + món ăn',
+                    'Dùng 要 để gọi món hoặc nói mình muốn dùng món gì.',
+                    'Lượng từ thường đặt giữa số đếm và món ăn.',
+                    [
+                        ['我要一杯茶。', 'Wǒ yào yì bēi chá.', 'Tôi muốn một tách trà.'],
+                        ['我要两碗米饭。', 'Wǒ yào liǎng wǎn mǐfàn.', 'Tôi muốn hai bát cơm.'],
+                    ]],
+            ],
+            'Bài 5: Trường học' => [
+                ['Nói địa điểm với 在', 'Chủ ngữ + 在 + địa điểm + động từ',
+                    'Đặt 在 trước địa điểm để nói hành động diễn ra ở đâu.',
+                    '在 đứng trước địa điểm và động từ.',
+                    [
+                        ['我在学校学习。', 'Wǒ zài xuéxiào xuéxí.', 'Tôi học ở trường.'],
+                        ['老师在教室。', 'Lǎoshī zài jiàoshì.', 'Thầy cô ở trong lớp học.'],
+                    ]],
+            ],
+        ];
+
+        foreach ($additionalPoints as $lessonTitle => $lessonPoints) {
+            $additionalLessonId = DB::table('lessons')->where('title', $lessonTitle)->value('id');
+            if ($additionalLessonId === null) {
+                throw new \RuntimeException("Grammar seeding is missing lesson: {$lessonTitle}");
+            }
+            $this->seedPoints((int) $additionalLessonId, $lessonPoints, $now);
+        }
+    }
+
+    private function seedPoints(int $lessonId, array $points, \Illuminate\Support\Carbon $now): void
+    {
         foreach ($points as $i => [$title, $structure, $explanation, $note, $examples]) {
             $key = ['lesson_id' => $lessonId, 'title' => $title];
 
@@ -58,9 +113,7 @@ class GrammarSeeder extends Seeder
             ]);
             $pointId = DB::table('grammar_points')->where($key)->value('id');
 
-            // Xóa ví dụ cũ rồi chèn lại để chạy seed nhiều lần không bị nhân đôi
             DB::table('grammar_examples')->where('grammar_point_id', $pointId)->delete();
-
             foreach ($examples as $j => [$hanzi, $pinyin, $meaning]) {
                 DB::table('grammar_examples')->insert([
                     'grammar_point_id' => $pointId,

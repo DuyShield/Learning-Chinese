@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PLT - Website học tiếng Trung</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -71,7 +72,7 @@ $faqs = [
         <span class="absolute left-8 top-14 hidden h-9 w-2.5 -rotate-[25deg] rounded-full bg-amber-300 lg:block" aria-hidden="true"></span>
         <span class="absolute left-4 top-24 hidden h-2.5 w-8 -rotate-[10deg] rounded-full bg-amber-300 lg:block" aria-hidden="true"></span>
         {{-- Nội dung --}}
-        <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-6 py-14 lg:grid-cols-2 lg:py-24">
+        <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-6 py-14 md:grid-cols-2 md:gap-8 md:px-8 md:py-12 lg:gap-14 lg:px-6 lg:py-24">
             {{-- Cột trái: nội dung --}}
             <div>
                 <p class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-sm font-medium text-blue-700">
@@ -79,7 +80,7 @@ $faqs = [
                     Học tiếng Trung ngay trên trình duyệt
                 </p>
 
-                <h1 class="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+                <h1 class="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl md:text-4xl lg:text-6xl">
                     Chinh phục HSK
                     <span class="block bg-[linear-gradient(90deg,#2563eb,#6366f1,#a855f7)] bg-clip-text text-transparent">
                         từng chữ một
@@ -92,36 +93,27 @@ $faqs = [
                 </p>
 
                 {{-- Ô tra cứu --}}
-                <form action="{{ url('/tra-cuu') }}" method="GET"
-                    class="mt-8 flex max-w-xl items-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg shadow-blue-900/5 focus-within:ring-2 focus-within:ring-blue-300">
+                <button type="button"
+                    data-global-search-open
+                    aria-haspopup="dialog"
+                    aria-controls="globalSearchModal"
+                    class="mt-8 flex w-full max-w-none items-center gap-2 rounded-2xl border border-slate-200 bg-white p-2 text-left shadow-lg shadow-blue-900/5 transition hover:border-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
                     <svg class="ml-2 h-5 w-5 shrink-0 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                         <circle cx="11" cy="11" r="8" />
                         <path d="m21 21-4.3-4.3" />
                     </svg>
-                    <input type="text" name="q" placeholder="Tra chữ Hán, pinyin hoặc nghĩa (vd: 好)"
-                        aria-label="Tra cứu chữ Hán"
-                        class="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-slate-400 sm:text-base">
-                    <button type="button"
-                        class="hidden items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 sm:inline-flex">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                        </svg>
-                        Vẽ chữ
-                    </button>
-                    <button type="submit"
-                        class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
-                        Tra
-                    </button>
-                </form>
+                    <span class="min-w-0 flex-1 py-2 text-sm text-slate-400 sm:text-base">Tra chữ Hán, pinyin hoặc nghĩa (vd: 好)</span>
+                    <span class="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white">Tra</span>
+                </button>
 
-                {{-- Nút chính --}}
-                <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="{{ url('/register') }}"
-                        class="rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
-                        Bắt đầu lộ trình
+                {{-- Liên kết chính --}}
+                <div class="mt-6 grid grid-cols-2 gap-3 md:flex md:flex-wrap">
+                    <a href="{{ route('lessons.index') }}"
+                        class="rounded-xl bg-blue-600 px-3 py-3 text-center font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:px-6">
+                        Khám phá bài học
                     </a>
                     <a href="#lo-trinh"
-                        class="rounded-xl border border-blue-500 bg-white/60 px-6 py-3 font-semibold text-blue-700 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+                        class="rounded-xl border border-blue-500 bg-white/60 px-3 py-3 text-center font-semibold text-blue-700 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:px-6">
                         Xem giáo trình
                     </a>
                 </div>
@@ -166,7 +158,7 @@ $faqs = [
                         {{ $dailyWords->isNotEmpty() ? $dailyWords->first()->meaning : 'Chưa có dữ liệu từ vựng.' }}
                     </p>
 
-                    <div class="mt-6 flex justify-center gap-3">
+                    <div class="mt-6 flex flex-wrap justify-center gap-2">
                         <button
                             id="daily-hanzi-random"
                             type="button"
@@ -180,7 +172,7 @@ $faqs = [
                             type="button"
                             class="inline-flex items-center gap-2 rounded-xl bg-amber-100 px-4 py-2.5 text-sm font-semibold text-amber-800 transition hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
                             @disabled($dailyWords->isEmpty())>
-                            <span aria-hidden="true"><x-icon name="voice" class="h-8 w-8"></span>
+                            <span aria-hidden="true"><x-icon name="voice" class="h-8 w-8" /></span>
                             Nghe phát âm
                         </button>
                     </div>
@@ -191,6 +183,47 @@ $faqs = [
     </header>
 
     <main>
+        <section id="bai-hoc-theo-chu-de" class="bg-slate-50 py-16 md:py-20">
+            <div class="mx-auto max-w-6xl px-6">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div class="max-w-2xl">
+                        <p class="text-sm font-bold uppercase tracking-[0.16em] text-blue-600">Bắt đầu miễn phí</p>
+                        <h2 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Bài học theo chủ đề</h2>
+                        <p class="mt-3 text-slate-600">Mở một bài và luyện ngay bốn kỹ năng nghe, nói, đọc, viết — không cần đăng nhập.</p>
+                    </div>
+                    <a href="{{ route('lessons.index') }}" class="rounded-xl border border-blue-200 bg-white px-4 py-2.5 text-sm font-bold text-blue-700 hover:bg-blue-50">Xem tất cả bài học</a>
+                </div>
+
+                @forelse ($featuredLessons as $topic => $topicLessons)
+                    <section class="mt-8">
+                        <div class="mb-3 flex items-center justify-between gap-3">
+                            <h3 class="text-xl font-bold">{{ $topic }}</h3>
+                            <a href="{{ route('lessons.index', ['topic' => $topic]) }}" class="text-sm font-semibold text-blue-700 hover:underline">Xem chủ đề →</a>
+                        </div>
+                        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            @foreach ($topicLessons as $lesson)
+                                <article class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                                    <div class="flex items-center gap-2">
+                                        <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">{{ $lesson->topic }}</span>
+                                        @if ($lesson->hsk_level)
+                                            <span class="text-xs font-semibold text-slate-500">{{ $lesson->hsk_level }}</span>
+                                        @endif
+                                    </div>
+                                    <h4 class="mt-3 text-lg font-bold">{{ $lesson->title }}</h4>
+                                    <p class="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-slate-600">{{ $lesson->description ?: 'Luyện tập theo bốn kỹ năng tiếng Trung.' }}</p>
+                                    <a href="{{ route('lessons.show', $lesson->id) }}" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:underline">Vào học <span aria-hidden="true">→</span></a>
+                                </article>
+                            @endforeach
+                        </div>
+                    </section>
+                @empty
+                    <div class="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600">
+                        Bài học theo chủ đề sẽ sớm được cập nhật.
+                    </div>
+                @endforelse
+            </div>
+        </section>
+
         {{-- Phần liệt kê các tính năng --}}
         <section id="tinh-nang" class="mx-auto max-w-6xl scroll-mt-16 px-6 py-16 md:py-24">
             <div class="max-w-2xl">
@@ -289,21 +322,21 @@ $faqs = [
             </div>
         </section>
 
-        {{-- Phần đăng ký tài khoản dưới footer --}}
+        {{-- Khám phá bài học dưới footer --}}
         <section class="px-6 pb-16 md:pb-24">
             <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 rounded-[2rem] bg-[linear-gradient(120deg,#2563eb,#6366f1,#a855f7)] px-8 py-12 text-white md:flex-row md:items-center md:px-14">
                 <div class="max-w-lg">
-                    <h2 class="text-3xl font-extrabold leading-tight tracking-tight">Sẵn sàng học tiếng Trung chưa?</h2>
-                    <p class="mt-3 text-blue-50">Tạo tài khoản và học bài đầu tiên ngay hôm nay.</p>
+                    <h2 class="text-3xl font-extrabold leading-tight tracking-tight">Bắt đầu học tiếng Trung ngay hôm nay</h2>
+                    <p class="mt-3 text-blue-50">Khám phá bài học theo chủ đề và trình độ của bạn.</p>
                 </div>
-                <a href="{{ url('/register') }}"
+                <a href="{{ route('lessons.index') }}"
                     class="shrink-0 rounded-xl bg-white px-8 py-3.5 font-semibold text-blue-700 shadow-lg shadow-blue-900/20 transition hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                    Đăng ký ngay
+                    Xem bài học
                 </a>
             </div>
         </section>
     </main>
-@endif
+    <x-global-search-modal :show-translator="auth()->check()" />
     @include('components.footer')
 
 </body>

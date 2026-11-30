@@ -7,6 +7,12 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Quản trị Zimora
+
+Tài khoản có role `ADMIN` truy cập `/admin` để xem dashboard, quản lý từ vựng/ngữ pháp/bài học/bài thi/câu hỏi và tài khoản người dùng. Khu vực quản trị được bảo vệ bằng middleware phía máy chủ; tài khoản bị vô hiệu hóa không thể đăng nhập hoặc tiếp tục dùng phiên hiện có.
+
+Trang nội dung hỗ trợ tìm kiếm, lọc cấp HSK/phần câu hỏi, CRUD và nhập/xuất CSV UTF-8 tương thích Excel. Khi nhập từ vựng, bản ghi trùng chữ Hán và pinyin sẽ được cập nhật. Lịch sử đăng nhập thành công và lượt làm bài được xem trong chi tiết người dùng. Chạy `php artisan migrate` để tạo bảng lịch sử đăng nhập mới. Dữ liệu admin phát triển có sẵn trong `UserSeeder`; không dùng thông tin đăng nhập mẫu trên môi trường thật.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

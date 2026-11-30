@@ -385,6 +385,7 @@ class UserGrammarAndProfileTest extends TestCase
             'full_name' => 'Test User',
             'email' => 'test@example.com',
             'password' => 'password',
+            'is_active' => true,
         ]);
     }
 }

@@ -21,7 +21,7 @@
             icon="fa-graduation-cap"
         />
 
-        <div class="content">
+        <div class="content grammar-content">
         {{-- Toolbar --}}
             <div class="toolbar">
                 <div class="status-filters" id="statusFilters">
