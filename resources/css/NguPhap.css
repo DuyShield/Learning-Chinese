@@ -19,6 +19,13 @@
     @apply mt-5 rounded-[14px] border border-line bg-white px-5 py-4;
 }
 
+.content.grammar-content {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1080px;
+    margin-inline: auto;
+}
+
 .progress-info {
     @apply mb-2.5 flex flex-wrap justify-between gap-1.5 text-sm;
 }
@@ -72,6 +79,7 @@
 
 .grammar-search input {
     @apply min-w-0 flex-1 border-none bg-transparent text-sm outline-none;
+    width: 100%;
 }
 
 .btn-clear {
@@ -83,7 +91,18 @@
 }
 
 .grammar-grid {
-    @apply grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1rem;
+}
+
+.grammar-card {
+    min-width: 0;
+}
+
+.toolbar,
+.status-filters {
+    min-width: 0;
 }
 
 .grammar-card {
@@ -105,6 +124,18 @@
 
 .gc-pinyin {
     @apply text-[17px] font-semibold text-primary;
+}
+
+/* ===== Pinyin tone-mark font fix ===== */
+/* Be Vietnam Pro lacks pinyin combining diacritics (esp. caron ˇ for 3rd tone).
+   Use a font stack that renders combining tone marks correctly. */
+.pinyin,
+.gc-pinyin,
+.m-pinyin,
+.ex-py,
+.wi-pinyin,
+.d-pinyin {
+    font-family: "Noto Sans", "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
 }
 
 .badge-hsk {
@@ -255,6 +286,10 @@
 }
 
 @media (width < 860px) {
+    .content.grammar-content {
+        width: 100%;
+    }
+
     .grammar-search {
         @apply w-full;
     }
@@ -265,5 +300,25 @@
 
     .modal-box {
         @apply p-[22px];
+    }
+}
+
+@media (width < 480px) {
+    .status-filters {
+        width: 100%;
+    }
+
+    .status-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding-inline: 0.65rem;
+    }
+
+    .grammar-search {
+        box-sizing: border-box;
+    }
+
+    .m-status button {
+        flex-basis: 100%;
     }
 }

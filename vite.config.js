@@ -9,8 +9,11 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/js/app.js',
+                'resources/js/exams.js',
+                'resources/js/lesson.js',
                 'resources/css/TraTuVung.css',
                 'resources/js/TraTuVung.js',
+                'resources/js/translation-page.js',
                 'resources/css/NguPhap.css',
                 'resources/js/NguPhap.js',
             ],

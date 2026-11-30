@@ -22,13 +22,13 @@
             icon="fa-layer-group"
         />
 
-        <div class="content">
+        <div class="content vocabulary-content">
             <!-- Tìm kiếm -->
             <div class="search-wrap">
                 <form
                     class="search-box"
                     id="searchForm"
-                    data-search-url="{{ route('vocabulary.user.search') }}"
+                    data-search-url="{{ route('vocabulary.suggestions') }}"
                     autocomplete="off"
                 >
                     <i class="fa-solid fa-magnifying-glass"></i>
@@ -88,6 +88,8 @@
                     </button>
                 </div>
             </section>
+
+            <x-sentence-translator />
 
             <!-- Gợi ý -->
             <div class="suggest-head">

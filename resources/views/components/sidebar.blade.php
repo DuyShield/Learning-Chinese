@@ -3,15 +3,15 @@
 @php
     $menu = [
         ['key' => 'dashboard', 'icon' => 'fa-house', 'text' => 'Trang chủ', 'href' => route('dashboard')],
-        ['key' => 'listening', 'icon' => 'fa-headphones', 'text' => 'Luyện nghe', 'href' => '#'],
-        ['key' => 'reading', 'icon' => 'fa-book-open', 'text' => 'Luyện đọc', 'href' => '#'],
-        ['key' => 'writing', 'icon' => 'fa-pen-nib', 'text' => 'Luyện viết', 'href' => '#'],
-        ['key' => 'speaking', 'icon' => 'fa-microphone', 'text' => 'Luyện nói', 'href' => '#'],
         ['key' => 'vocabulary', 'icon' => 'fa-layer-group', 'text' => 'Từ vựng', 'href' => route('vocabulary.user')],
+        ['key' => 'translation', 'icon' => 'fa-language', 'text' => 'Dịch thuật', 'href' => route('translation.index')],
         ['key' => 'grammar', 'icon' => 'fa-graduation-cap', 'text' => 'Ngữ pháp', 'href' => route('grammar.user')],
-        ['key' => 'review', 'icon' => 'fa-brain', 'text' => 'Ôn tập', 'href' => '#'],
-        ['key' => 'exams', 'icon' => 'fa-trophy', 'text' => 'Luyện thi', 'href' => '#'],
+        ['key' => 'review', 'icon' => 'fa-brain', 'text' => 'Ôn tập', 'href' => route('review.user')],
+        ['key' => 'exams', 'icon' => 'fa-trophy', 'text' => 'Luyện thi', 'href' => route('exams.index')],
     ];
+    if (auth()->user()?->role === 'ADMIN') {
+        $menu[] = ['key' => 'admin', 'icon' => 'fa-screwdriver-wrench', 'text' => 'Quản trị', 'href' => route('admin.dashboard')];
+    }
 @endphp
 
 <aside class="sidebar" id="sidebar">

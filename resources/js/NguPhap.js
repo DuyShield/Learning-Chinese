@@ -76,7 +76,7 @@ if (dataElement) {
         $('progressText').textContent = `${daHoc}/${nguPhap.length} điểm ngữ pháp đã học (${phanTram}%)`;
         $('progressFill').style.width = `${phanTram}%`;
     }
-
+    
     function veDanhSach() {
         const danhSach = locDanhSach();
         $('grammarGrid').innerHTML = danhSach.map((grammar) => `

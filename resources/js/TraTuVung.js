@@ -155,8 +155,10 @@ async function veDropdown(keyword) {
     const tuKhoa = keyword.trim();
     const searchId = ++latestSearchId;
     dropdown.innerHTML = "";
-
-    if (!tuKhoa) return dropdown.classList.remove("show");
+    const loading = document.createElement("li");
+    loading.textContent = "Đang tải gợi ý...";
+    dropdown.appendChild(loading);
+    dropdown.classList.add("show");
 
     try {
         const ketQua = await locTu(tuKhoa);
@@ -223,6 +225,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const input = $("searchInput");
 
+    input.addEventListener("focus", () => veDropdown(input.value));
     input.addEventListener("input", () => veDropdown(input.value));
 
     $("searchForm").addEventListener("submit", async function (e) {
@@ -246,7 +249,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Bấm ra ngoài thì ẩn dropdown
     document.addEventListener("click", (e) => {
-        if (!e.target.closest(".search-wrap")) $("dropdown").classList.remove("show");
+        if (!e.target.closest(".search-wrap")) {
+            latestSearchId++;
+            $("dropdown").classList.remove("show");
+        }
     });
 
     // Phím "/" để tìm nhanh, Esc để đóng
@@ -256,6 +262,7 @@ document.addEventListener("DOMContentLoaded", function () {
             input.focus();
         }
         if (e.key === "Escape") {
+            latestSearchId++;
             $("dropdown").classList.remove("show");
             input.blur();
         }
