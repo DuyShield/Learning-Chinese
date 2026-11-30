@@ -1,0 +1,230 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Rebuild avatar CSS",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build",
+				"--prefix",
+				"learn-chinese"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Check guest vocabulary count",
+			"type": "shell",
+			"command": "php learn-chinese\\artisan tinker --execute=\"echo App\\Models\\Vocabulary::count();\"",
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify PHP upload diagnostics",
+			"type": "shell",
+			"command": "composer",
+			"args": [
+				"--working-dir=learn-chinese",
+				"exec",
+				"--",
+				"php",
+				"artisan",
+				"test",
+				"--filter=test_excel_upload_failure_reports_the_php_upload_error"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run admin management tests",
+			"type": "shell",
+			"command": "composer",
+			"args": [
+				"--working-dir=learn-chinese",
+				"exec",
+				"--",
+				"php",
+				"artisan",
+				"test",
+				"--filter=AdminManagementTest"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Laragon upload temp",
+			"type": "shell",
+			"command": "D:\\laragon\\bin\\php\\php-8.3.30-Win32-vs16-x64\\php.exe",
+			"args": [
+				"-r",
+				"$p='D:/laragon/tmp'; var_export(['exists'=>is_dir($p),'writable'=>is_writable($p)]);"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Laragon upload temp",
+			"type": "shell",
+			"command": "D:\\laragon\\bin\\php\\php-8.3.30-Win32-vs16-x64\\php.exe",
+			"args": [
+				"-r",
+				"var_dump(is_dir(\"D:/laragon/tmp\"), is_writable(\"D:/laragon/tmp\"));"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify PHP upload temp setting",
+			"type": "shell",
+			"command": "D:\\laragon\\bin\\php\\php-8.3.30-Win32-vs16-x64\\php.exe",
+			"args": [
+				"-i"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Apache configuration",
+			"type": "shell",
+			"command": "D:\\laragon\\bin\\apache\\httpd-2.4.66-260223-Win64-VS18\\bin\\httpd.exe",
+			"args": [
+				"-t",
+				"-f",
+				"D:\\laragon\\bin\\apache\\httpd-2.4.66-260223-Win64-VS18\\conf\\httpd.conf"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Restart Laragon Apache",
+			"type": "shell",
+			"command": "D:\\laragon\\bin\\apache\\httpd-2.4.66-260223-Win64-VS18\\bin\\httpd.exe",
+			"args": [
+				"-k",
+				"restart",
+				"-f",
+				"D:\\laragon\\bin\\apache\\httpd-2.4.66-260223-Win64-VS18\\conf\\httpd.conf"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect PHP CLI configuration",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"--ini"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Inspect active PHP uploads",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"--ri",
+				"Core"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify Herd upload config",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"--ri",
+				"Core"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check upload temp access",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"-r",
+				"var_dump(is_dir(chr(68).chr(58).chr(47).chr(108).chr(97).chr(114).chr(97).chr(103).chr(111).chr(110).chr(47).chr(116).chr(109).chr(112)), is_writable(chr(68).chr(58).chr(47).chr(108).chr(97).chr(114).chr(97).chr(103).chr(111).chr(110).chr(47).chr(116).chr(109).chr(112)));"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build exam interface assets",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"learn-chinese",
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run exam flow tests",
+			"type": "shell",
+			"command": "php",
+			"args": [
+				"learn-chinese\\artisan",
+				"test",
+				"--filter=ExamFlowTest"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run exam flow tests via Composer",
+			"type": "shell",
+			"command": "composer",
+			"args": [
+				"--working-dir=learn-chinese",
+				"exec",
+				"--",
+				"php",
+				"artisan",
+				"test",
+				"--filter=ExamFlowTest"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run admin regression tests",
+			"type": "shell",
+			"command": "composer",
+			"args": [
+				"--working-dir=learn-chinese",
+				"exec",
+				"--",
+				"php",
+				"artisan",
+				"test",
+				"--filter=AdminManagementTest"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run full Laravel test suite",
+			"type": "shell",
+			"command": "composer",
+			"args": [
+				"--working-dir=learn-chinese",
+				"exec",
+				"--",
+				"php",
+				"artisan",
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
